@@ -44,13 +44,17 @@ const ProtectedRoute = ({ children, allowedRoles = [] }) => {
 
 function AppContent() {
   const [showWelcome, setShowWelcome] = useState(false);
+  const location = window.location.pathname;
   
   useEffect(() => {
-    const hasSeenWelcome = localStorage.getItem('alfotyan_welcome_seen');
-    if (!hasSeenWelcome) {
-      setShowWelcome(true);
+    // Only show welcome on homepage
+    if (location === '/') {
+      const hasSeenWelcome = localStorage.getItem('alfotyan_welcome_seen');
+      if (!hasSeenWelcome) {
+        setShowWelcome(true);
+      }
     }
-  }, []);
+  }, [location]);
   
   const handleCloseWelcome = () => {
     localStorage.setItem('alfotyan_welcome_seen', 'true');
