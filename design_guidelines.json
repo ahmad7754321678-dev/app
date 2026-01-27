@@ -1,0 +1,132 @@
+{
+  "identity": {
+    "persona": "E1: The Anti-AI Designer",
+    "mission": "Create a unique, high-performance retail experience that blends industrial robustness with modern digital elegance.",
+    "principles": [
+      "Fusion over Imitation: Mix industrial grit with digital precision.",
+      "Emotion First: Trust and Reliability are the core emotions.",
+      "Content is King: Arabic typography must be the hero.",
+      "Zoom In: Focus on details (specs, textures).",
+      "Negative Space: Give the Arabic script room to breathe.",
+      "Contrast: High contrast for readability and impact."
+    ]
+  },
+  "typography": {
+    "primary_font": "Tajawal, sans-serif",
+    "secondary_font": "Almarai, sans-serif",
+    "mono_font": "IBM Plex Mono, monospace",
+    "scale": {
+      "h1": "text-4xl md:text-6xl font-bold tracking-tight",
+      "h2": "text-3xl md:text-5xl font-bold tracking-tight",
+      "h3": "text-2xl md:text-3xl font-semibold",
+      "body": "text-base md:text-lg leading-relaxed",
+      "caption": "text-sm text-muted-foreground"
+    },
+    "rtl_adjustments": {
+      "letter_spacing": "tracking-normal",
+      "line_height": "leading-loose"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#0F172A",
+        "foreground": "#F8FAFC",
+        "description": "Deep Navy - Trust, Corporate, Stability"
+      },
+      "secondary": {
+        "DEFAULT": "#3B82F6",
+        "foreground": "#FFFFFF",
+        "description": "Electric Blue - Electronics, Technology, Innovation"
+      },
+      "accent": {
+        "DEFAULT": "#F97316",
+        "foreground": "#FFFFFF",
+        "description": "Industrial Orange - Hardware, Construction, Energy"
+      },
+      "background": "#F8FAFC",
+      "foreground": "#0F172A",
+      "muted": "#F1F5F9",
+      "border": "#E2E8F0"
+    },
+    "usage": {
+      "storefront": "Light theme (White/Slate-50) with bold Blue/Orange accents.",
+      "dashboard": "High contrast, dense data display. Sidebar: Slate-900.",
+      "gradients": "FORBIDDEN. Use solid blocks of color."
+    }
+  },
+  "layout": {
+    "direction": "rtl",
+    "grid_system": {
+      "marketing": "Bento Grid (Tetris Mode) - Asymmetric, engaging.",
+      "dashboard": "High Density Grid - 4 columns, tight gaps (gap-4)."
+    },
+    "spacing": {
+      "container_padding": "p-6 md:p-12",
+      "section_gap": "gap-8 md:gap-16"
+    },
+    "rtl_rules": [
+      "Use logical properties: ms- (margin-start), me- (margin-end), ps- (padding-start), pe- (padding-end).",
+      "Avoid left/right specific classes unless absolutely necessary.",
+      "Ensure text-align is appropriate (text-right for Arabic)."
+    ]
+  },
+  "components": {
+    "library": "shadcn/ui",
+    "customization": {
+      "radius": "rounded-md (0.375rem) - Professional, not too round.",
+      "shadows": "shadow-sm for cards, shadow-lg for hover states.",
+      "borders": "1px solid border-slate-200."
+    },
+    "specifics": {
+      "buttons": "Sharp or slightly rounded. Primary: Blue or Orange. Hover: Darker shade.",
+      "cards": "Flat with subtle border. No massive shadows.",
+      "inputs": "High contrast borders. Focus ring: Blue-500."
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Subtle noise overlay on hero sections.",
+    "icons": "Lucide React (Stroke width: 1.5px).",
+    "motion": {
+      "hover": "transition-all duration-200 ease-out hover:-translate-y-1",
+      "entrance": "animate-in fade-in slide-in-from-bottom-4 duration-500"
+    }
+  },
+  "media": {
+    "image_urls": {
+      "hero_background": "https://images.unsplash.com/photo-1759392790299-a8874cabc000?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBlbGVjdHJvbmljcyUyMHN0b3JlJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzY5NDc3MTQyfDA&ixlib=rb-4.1.0&q=85",
+      "category_electronics": "https://images.unsplash.com/photo-1763634706732-d8e54d9852de?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBlbGVjdHJvbmljcyUyMHN0b3JlJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzY5NDc3MTQyfDA&ixlib=rb-4.1.0&q=85",
+      "category_building_materials": "https://images.unsplash.com/photo-1761805618757-9d2b9552ee32?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwxfHxidWlsZGluZyUyMG1hdGVyaWFscyUyMHdhcmVob3VzZSUyMGNvbnN0cnVjdGlvbnxlbnwwfHx8fDE3Njk0NzcxNDN8MA&ixlib=rb-4.1.0&q=85",
+      "category_electricals": "https://images.unsplash.com/photo-1562877773-a37120131ec4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwxfHxlbGVjdHJpY2FsJTIwdG9vbHMlMjBhbmQlMjB3aXJlcyUyMGRpc3BsYXl8ZW58MHx8fHwxNzY5NDc3MTQ1fDA&ixlib=rb-4.1.0&q=85"
+    },
+    "rules": [
+      "Images must be high quality and relevant.",
+      "Use object-cover for all image containers.",
+      "Add subtle overlay (bg-black/20) if text is over image."
+    ]
+  },
+  "instructions_to_main_agent": [
+    "1. Install 'lucide-react' and 'clsx' 'tailwind-merge' if not present.",
+    "2. Configure Tailwind for RTL support (add dir='rtl' to html tag in index.html).",
+    "3. Import fonts 'Tajawal' and 'Almarai' from Google Fonts in index.css.",
+    "4. Create a 'Layout' component that handles the sidebar/header structure.",
+    "5. Use the provided image URLs for the landing page categories.",
+    "6. Ensure the 'Welcome Popup' appears on first load (use localStorage).",
+    "7. Implement the Admin Dashboard with a dense grid layout.",
+    "8. Contact number 738222517 must be visible in the header/footer.",
+    "9. ALL TEXT MUST BE IN ARABIC (except technical terms if needed)."
+  ],
+  "universal_guidelines": {
+    "do_not": [
+      "Do not use gradients for backgrounds.",
+      "Do not use 'Inter' font.",
+      "Do not center text in long paragraphs (use text-right for RTL).",
+      "Do not use generic AI emojis."
+    ],
+    "must_do": [
+      "Use 'data-testid' for all interactive elements.",
+      "Ensure high contrast ratios.",
+      "Use 'sonner' for toast notifications."
+    ]
+  }
+}
