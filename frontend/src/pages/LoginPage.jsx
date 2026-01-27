@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Store, Eye, EyeOff, ArrowRight } from "lucide-react";
+import { Eye, EyeOff, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 
 const LoginPage = () => {
@@ -37,37 +37,41 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 flex items-center justify-center p-4" data-testid="login-page">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center p-4 relative overflow-hidden" data-testid="login-page">
+      {/* Background Effects */}
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-[150px]"></div>
+      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-cyan-600/20 rounded-full blur-[150px]"></div>
+      
+      <div className="w-full max-w-md relative z-10">
         {/* Back Link */}
         <Link 
           to="/" 
-          className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors mb-8"
+          className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8"
           data-testid="back-to-home"
         >
-          <ArrowRight className="w-4 h-4 rtl-flip" />
+          <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           <span>العودة للمتجر</span>
         </Link>
 
-        <Card className="border-slate-800 bg-slate-800/50 backdrop-blur">
+        <Card className="glass border-white/10">
           <CardHeader className="text-center pb-2">
-            <div className="w-16 h-16 mx-auto bg-gradient-to-br from-blue-500 to-orange-500 rounded-2xl flex items-center justify-center mb-4">
-              <Store className="w-8 h-8 text-white" />
+            <div className="logo-f mx-auto mb-6 w-20 h-20 text-4xl font-english">
+              F
             </div>
             <CardTitle 
-              className="text-2xl text-white"
+              className="text-3xl text-white"
               style={{ fontFamily: 'Tajawal, sans-serif' }}
             >
               تسجيل الدخول
             </CardTitle>
-            <CardDescription className="text-slate-400">
+            <CardDescription className="text-gray-400">
               أدخل بيانات حسابك للوصول للوحة التحكم
             </CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2">
-                <Label htmlFor="username" className="text-slate-300">
+                <Label htmlFor="username" className="text-gray-300">
                   اسم المستخدم
                 </Label>
                 <Input
@@ -76,13 +80,13 @@ const LoginPage = () => {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="أدخل اسم المستخدم"
-                  className="bg-slate-900 border-slate-700 text-white placeholder:text-slate-500 focus:border-blue-500"
+                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-purple-500 rounded-xl h-12"
                   data-testid="login-username"
                 />
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-slate-300">
+                <Label htmlFor="password" className="text-gray-300">
                   كلمة المرور
                 </Label>
                 <div className="relative">
@@ -92,23 +96,23 @@ const LoginPage = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="أدخل كلمة المرور"
-                    className="bg-slate-900 border-slate-700 text-white placeholder:text-slate-500 focus:border-blue-500 pl-10"
+                    className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-purple-500 pl-12 rounded-xl h-12"
                     data-testid="login-password"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300"
+                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
                     data-testid="toggle-password"
                   >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                   </button>
                 </div>
               </div>
 
               <Button 
                 type="submit" 
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white mt-6"
+                className="w-full bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700 text-white h-12 rounded-xl text-lg"
                 disabled={loading}
                 data-testid="login-submit"
               >
@@ -116,16 +120,18 @@ const LoginPage = () => {
               </Button>
             </form>
 
-            <div className="mt-6 pt-6 border-t border-slate-700">
-              <p className="text-center text-sm text-slate-500">
+            <div className="mt-8 pt-6 border-t border-white/10">
+              <p className="text-center text-sm text-gray-500 mb-3">
                 بيانات الدخول الافتراضية للمدير
               </p>
-              <div className="mt-2 p-3 bg-slate-900 rounded-lg text-sm">
-                <p className="text-slate-400">
-                  اسم المستخدم: <span className="text-blue-400 font-mono">admin</span>
+              <div className="p-4 glass rounded-xl text-sm space-y-2">
+                <p className="text-gray-400 flex justify-between">
+                  <span>اسم المستخدم:</span>
+                  <span className="text-cyan-400 font-mono">admin</span>
                 </p>
-                <p className="text-slate-400">
-                  كلمة المرور: <span className="text-blue-400 font-mono">admin123</span>
+                <p className="text-gray-400 flex justify-between">
+                  <span>كلمة المرور:</span>
+                  <span className="text-cyan-400 font-mono">admin123</span>
                 </p>
               </div>
             </div>
