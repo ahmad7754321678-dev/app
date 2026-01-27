@@ -319,11 +319,12 @@ const ProductsManagement = () => {
 
         {/* Add/Edit Dialog */}
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="product-dialog">
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" aria-describedby="product-dialog-desc" data-testid="product-dialog">
             <DialogHeader>
               <DialogTitle style={{ fontFamily: 'Tajawal, sans-serif' }}>
                 {selectedProduct ? 'تعديل المنتج' : 'إضافة منتج جديد'}
               </DialogTitle>
+              <p id="product-dialog-desc" className="sr-only">نموذج إضافة أو تعديل منتج</p>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

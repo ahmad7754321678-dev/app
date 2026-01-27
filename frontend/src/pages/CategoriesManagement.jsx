@@ -254,11 +254,12 @@ const CategoriesManagement = () => {
 
         {/* Add/Edit Dialog */}
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogContent className="max-w-lg" data-testid="category-dialog">
+          <DialogContent className="max-w-lg" aria-describedby="category-dialog-desc" data-testid="category-dialog">
             <DialogHeader>
               <DialogTitle style={{ fontFamily: 'Tajawal, sans-serif' }}>
                 {selectedCategory ? 'تعديل القسم' : 'إضافة قسم جديد'}
               </DialogTitle>
+              <p id="category-dialog-desc" className="sr-only">نموذج إضافة أو تعديل قسم</p>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
