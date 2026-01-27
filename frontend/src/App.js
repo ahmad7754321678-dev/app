@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "@/components/ui/sonner";
 
 // Pages
@@ -44,17 +44,19 @@ const ProtectedRoute = ({ children, allowedRoles = [] }) => {
 
 function AppContent() {
   const [showWelcome, setShowWelcome] = useState(false);
-  const location = window.location.pathname;
+  const location = useLocation();
   
   useEffect(() => {
     // Only show welcome on homepage
-    if (location === '/') {
+    if (location.pathname === '/') {
       const hasSeenWelcome = localStorage.getItem('alfotyan_welcome_seen');
       if (!hasSeenWelcome) {
         setShowWelcome(true);
       }
+    } else {
+      setShowWelcome(false);
     }
-  }, [location]);
+  }, [location.pathname]);
   
   const handleCloseWelcome = () => {
     localStorage.setItem('alfotyan_welcome_seen', 'true');
