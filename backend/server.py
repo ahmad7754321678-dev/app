@@ -216,9 +216,8 @@ async def create_user(user_data: UserCreate, current_user: dict = Depends(requir
     user_dict['created_at'] = user_dict['created_at'].isoformat()
     
     await db.users.insert_one(user_dict)
-    del user_dict['password']
-    del user_dict['_id'] if '_id' in user_dict else None
-    return user_dict
+    result = {k: v for k, v in user_dict.items() if k not in ['password', '_id']}
+    return result
 
 @api_router.put("/users/{user_id}", response_model=dict)
 async def update_user(user_id: str, user_data: UserUpdate, current_user: dict = Depends(require_role([UserRole.ADMIN]))):
@@ -259,8 +258,7 @@ async def create_category(category_data: CategoryCreate, current_user: dict = De
     cat_dict = category.model_dump()
     cat_dict['created_at'] = cat_dict['created_at'].isoformat()
     await db.categories.insert_one(cat_dict)
-    del cat_dict['_id'] if '_id' in cat_dict else None
-    return cat_dict
+    return {k: v for k, v in cat_dict.items() if k != '_id'}
 
 @api_router.put("/categories/{category_id}", response_model=dict)
 async def update_category(category_id: str, category_data: CategoryCreate, current_user: dict = Depends(require_role([UserRole.ADMIN, UserRole.EMPLOYEE]))):
@@ -312,8 +310,7 @@ async def create_product(product_data: ProductCreate, current_user: dict = Depen
     prod_dict['created_at'] = prod_dict['created_at'].isoformat()
     prod_dict['updated_at'] = prod_dict['updated_at'].isoformat()
     await db.products.insert_one(prod_dict)
-    del prod_dict['_id'] if '_id' in prod_dict else None
-    return prod_dict
+    return {k: v for k, v in prod_dict.items() if k != '_id'}
 
 @api_router.put("/products/{product_id}", response_model=dict)
 async def update_product(product_id: str, product_data: ProductUpdate, current_user: dict = Depends(require_role([UserRole.ADMIN, UserRole.EMPLOYEE]))):
