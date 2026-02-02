@@ -57,14 +57,19 @@ const HomePage = () => {
       <section className="hero-section" data-testid="hero-section">
         <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 relative z-10">
           <div className="max-w-2xl mr-auto md:mr-0 md:ml-auto text-right">
+            <img 
+              src="/images/logo.svg" 
+              alt="الفوتيان للتجارة العامة والتوكيلات" 
+              className="h-20 md:h-24 mb-6 brightness-0 invert"
+            />
             <h1 
-              className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6"
+              className="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-6"
               style={{ fontFamily: 'Changa, sans-serif' }}
             >
-              محلات الفوتيان التجارية
+              الفوتيان للتجارة العامة والتوكيلات
             </h1>
             <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
-              وجهتكم الأولى للإلكترونيات ومواد البناء والكهربائيات بأسعار منافسة وجودة عالية
+              وجهتكم الأولى للإلكترونيات ومواد البناء والكهربائيات والطاقة بأسعار منافسة وجودة عالية
             </p>
             <a href="#categories">
               <Button 
@@ -80,10 +85,11 @@ const HomePage = () => {
         
         {/* Hero Image */}
         <div className="hero-image-container hidden lg:flex items-center justify-center">
-          <div className="text-center text-white/70">
-            <Smartphone className="w-16 h-16 mx-auto mb-2 opacity-50" />
-            <p className="text-sm">صورة المتجر</p>
-          </div>
+          <img 
+            src="/images/logo.svg" 
+            alt="الفوتيان" 
+            className="h-48 brightness-0 invert opacity-30"
+          />
         </div>
       </section>
 
