@@ -7,13 +7,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Card, CardContent } from "@/components/ui/card";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import { Plus, Pencil, Trash2, ImagePlus, Package, Search } from "lucide-react";
 import { toast } from "sonner";
 
 const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api`;
+
+const currencyLabels = {
+  YER: "ريال يمني",
+  SAR: "ريال سعودي"
+};
 
 const ProductsManagement = () => {
   const { getAuthHeaders } = useAuth();
@@ -32,6 +37,8 @@ const ProductsManagement = () => {
     name_ar: "",
     description: "",
     price: 0,
+    cost_price: 0,
+    currency: "YER",
     category_id: "",
     image_url: "",
     stock: 0,
@@ -66,6 +73,8 @@ const ProductsManagement = () => {
         name_ar: product.name_ar,
         description: product.description || "",
         price: product.price || 0,
+        cost_price: product.cost_price || 0,
+        currency: product.currency || "YER",
         category_id: product.category_id,
         image_url: product.image_url || "",
         stock: product.stock || 0,
@@ -78,6 +87,8 @@ const ProductsManagement = () => {
         name_ar: "",
         description: "",
         price: 0,
+        cost_price: 0,
+        currency: "YER",
         category_id: categories[0]?.id || "",
         image_url: "",
         stock: 0,
@@ -162,6 +173,11 @@ const ProductsManagement = () => {
     return category?.name_ar || "غير محدد";
   };
 
+  const getProfitMargin = (price, costPrice) => {
+    if (!costPrice || costPrice === 0) return 0;
+    return ((price - costPrice) / costPrice * 100).toFixed(1);
+  };
+
   const filteredProducts = products.filter(product => {
     const matchesSearch = product.name_ar.includes(searchQuery) || 
                          product.name.toLowerCase().includes(searchQuery.toLowerCase());
@@ -176,16 +192,16 @@ const ProductsManagement = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <div>
             <h1 
-              className="text-2xl md:text-3xl font-bold text-slate-900"
+              className="text-2xl md:text-3xl font-bold text-gray-900"
               style={{ fontFamily: 'Changa, sans-serif' }}
             >
               إدارة المنتجات
             </h1>
-            <p className="text-slate-500 mt-1">إضافة وتعديل وحذف المنتجات</p>
+            <p className="text-gray-500 mt-1">إضافة وتعديل وحذف المنتجات</p>
           </div>
           <Button 
             onClick={() => handleOpenDialog()}
-            className="bg-blue-600 hover:bg-blue-700"
+            className="bg-primary-custom hover:bg-[#7a1526]"
             data-testid="add-product-btn"
           >
             <Plus className="w-4 h-4 ml-2" />
@@ -198,7 +214,7 @@ const ProductsManagement = () => {
           <CardContent className="p-4">
             <div className="flex flex-col md:flex-row gap-4">
               <div className="flex-1 relative">
-                <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                 <Input
                   placeholder="البحث في المنتجات..."
                   value={searchQuery}
@@ -227,13 +243,13 @@ const ProductsManagement = () => {
           <CardContent className="p-0">
             {loading ? (
               <div className="p-8 text-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-custom mx-auto"></div>
               </div>
             ) : filteredProducts.length === 0 ? (
               <div className="p-12 text-center" data-testid="no-products-message">
-                <Package className="w-16 h-16 mx-auto text-slate-300 mb-4" />
-                <h3 className="font-semibold text-slate-700 mb-2">لا توجد منتجات</h3>
-                <p className="text-slate-500 mb-4">ابدأ بإضافة منتج جديد</p>
+                <Package className="w-16 h-16 mx-auto text-gray-300 mb-4" />
+                <h3 className="font-semibold text-gray-700 mb-2">لا توجد منتجات</h3>
+                <p className="text-gray-500 mb-4">ابدأ بإضافة منتج جديد</p>
                 <Button onClick={() => handleOpenDialog()} variant="outline">
                   إضافة منتج
                 </Button>
@@ -246,7 +262,9 @@ const ProductsManagement = () => {
                       <th>الصورة</th>
                       <th>اسم المنتج</th>
                       <th>القسم</th>
-                      <th>السعر</th>
+                      <th>سعر البيع</th>
+                      <th>سعر التكلفة</th>
+                      <th>هامش الربح</th>
                       <th>المخزون</th>
                       <th>الحالة</th>
                       <th>الإجراءات</th>
@@ -256,7 +274,7 @@ const ProductsManagement = () => {
                     {filteredProducts.map((product) => (
                       <tr key={product.id} data-testid={`product-row-${product.id}`}>
                         <td>
-                          <div className="w-12 h-12 bg-slate-100 rounded-lg overflow-hidden">
+                          <div className="w-12 h-12 bg-gray-100 rounded-lg overflow-hidden">
                             {product.image_url ? (
                               <img 
                                 src={product.image_url} 
@@ -265,17 +283,27 @@ const ProductsManagement = () => {
                               />
                             ) : (
                               <div className="w-full h-full flex items-center justify-center">
-                                <Package className="w-6 h-6 text-slate-300" />
+                                <Package className="w-6 h-6 text-gray-300" />
                               </div>
                             )}
                           </div>
                         </td>
                         <td>
                           <p className="font-medium">{product.name_ar}</p>
-                          <p className="text-xs text-slate-500">{product.name}</p>
+                          <p className="text-xs text-gray-500">{product.name}</p>
                         </td>
                         <td>{getCategoryName(product.category_id)}</td>
-                        <td>{product.price > 0 ? `${product.price.toLocaleString()} ر.ي` : "-"}</td>
+                        <td>
+                          {product.price > 0 ? `${product.price.toLocaleString()} ${currencyLabels[product.currency] || 'ر.ي'}` : "-"}
+                        </td>
+                        <td>
+                          {product.cost_price > 0 ? `${product.cost_price.toLocaleString()} ${currencyLabels[product.currency] || 'ر.ي'}` : "-"}
+                        </td>
+                        <td>
+                          <span className={`font-bold ${getProfitMargin(product.price, product.cost_price) > 0 ? 'text-green-600' : 'text-gray-400'}`}>
+                            {getProfitMargin(product.price, product.cost_price)}%
+                          </span>
+                        </td>
                         <td>{product.stock}</td>
                         <td>
                           <span className={`px-2 py-1 rounded-full text-xs ${
@@ -319,12 +347,14 @@ const ProductsManagement = () => {
 
         {/* Add/Edit Dialog */}
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" aria-describedby="product-dialog-desc" data-testid="product-dialog">
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="product-dialog">
             <DialogHeader>
               <DialogTitle style={{ fontFamily: 'Changa, sans-serif' }}>
                 {selectedProduct ? 'تعديل المنتج' : 'إضافة منتج جديد'}
               </DialogTitle>
-              <p id="product-dialog-desc" className="sr-only">نموذج إضافة أو تعديل منتج</p>
+              <DialogDescription>
+                {selectedProduct ? 'قم بتعديل بيانات المنتج' : 'أدخل بيانات المنتج الجديد'}
+              </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -360,7 +390,7 @@ const ProductsManagement = () => {
                 />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>القسم *</Label>
                   <Select 
@@ -378,7 +408,25 @@ const ProductsManagement = () => {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>السعر (ر.ي)</Label>
+                  <Label>العملة</Label>
+                  <Select 
+                    value={formData.currency} 
+                    onValueChange={(value) => setFormData(prev => ({ ...prev, currency: value }))}
+                  >
+                    <SelectTrigger data-testid="product-currency">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="YER">ريال يمني</SelectItem>
+                      <SelectItem value="SAR">ريال سعودي</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="space-y-2">
+                  <Label>سعر البيع</Label>
                   <Input
                     type="number"
                     value={formData.price}
@@ -386,6 +434,17 @@ const ProductsManagement = () => {
                     placeholder="0"
                     min="0"
                     data-testid="product-price"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>سعر التكلفة</Label>
+                  <Input
+                    type="number"
+                    value={formData.cost_price}
+                    onChange={(e) => setFormData(prev => ({ ...prev, cost_price: parseFloat(e.target.value) || 0 }))}
+                    placeholder="0"
+                    min="0"
+                    data-testid="product-cost-price"
                   />
                 </div>
                 <div className="space-y-2">
@@ -400,6 +459,16 @@ const ProductsManagement = () => {
                   />
                 </div>
               </div>
+
+              {/* Profit Margin Display */}
+              {formData.cost_price > 0 && (
+                <div className="p-3 bg-green-50 rounded-lg">
+                  <p className="text-sm text-green-700">
+                    هامش الربح: <span className="font-bold">{getProfitMargin(formData.price, formData.cost_price)}%</span>
+                    {' '}({(formData.price - formData.cost_price).toLocaleString()} {currencyLabels[formData.currency]})
+                  </p>
+                </div>
+              )}
 
               {/* Image Upload */}
               <div className="space-y-2">
@@ -418,14 +487,14 @@ const ProductsManagement = () => {
                         className="hidden"
                         data-testid="product-image-upload"
                       />
-                      <ImagePlus className="w-8 h-8 mx-auto text-slate-400 mb-2" />
-                      <p className="text-sm text-slate-500">
+                      <ImagePlus className="w-8 h-8 mx-auto text-gray-400 mb-2" />
+                      <p className="text-sm text-gray-500">
                         {uploading ? 'جاري الرفع...' : 'اضغط لاختيار صورة'}
                       </p>
                     </div>
                   </div>
                   {formData.image_url && (
-                    <div className="w-24 h-24 rounded-lg overflow-hidden bg-slate-100">
+                    <div className="w-24 h-24 rounded-lg overflow-hidden bg-gray-100">
                       <img 
                         src={formData.image_url} 
                         alt="Preview"
@@ -450,7 +519,7 @@ const ProductsManagement = () => {
                 <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
                   إلغاء
                 </Button>
-                <Button type="submit" className="bg-blue-600 hover:bg-blue-700" data-testid="save-product-btn">
+                <Button type="submit" className="bg-primary-custom hover:bg-[#7a1526]" data-testid="save-product-btn">
                   {selectedProduct ? 'تحديث' : 'إضافة'}
                 </Button>
               </DialogFooter>
@@ -465,10 +534,10 @@ const ProductsManagement = () => {
               <DialogTitle style={{ fontFamily: 'Changa, sans-serif' }}>
                 تأكيد الحذف
               </DialogTitle>
+              <DialogDescription>
+                هل أنت متأكد من حذف المنتج "{selectedProduct?.name_ar}"؟
+              </DialogDescription>
             </DialogHeader>
-            <p className="text-slate-600">
-              هل أنت متأكد من حذف المنتج "{selectedProduct?.name_ar}"؟
-            </p>
             <DialogFooter>
               <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>
                 إلغاء
