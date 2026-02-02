@@ -16,18 +16,14 @@ const Header = () => {
 
   return (
     <header className="header" data-testid="header">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3" data-testid="header-logo">
-          <div className="w-12 h-12 border-2 border-primary-custom rounded-lg flex items-center justify-center">
-            <span className="text-xl font-bold text-primary-custom" style={{ fontFamily: 'Changa' }}>ف</span>
-          </div>
-          <div className="hidden sm:block">
-            <h1 className="text-lg font-bold text-primary-custom" style={{ fontFamily: 'Changa, sans-serif' }}>
-              محلات الفوتيان التجارية
-            </h1>
-            <p className="text-xs text-gray-500">إلكترونيات - مواد بناء - كهربائيات</p>
-          </div>
+          <img 
+            src="/images/logo.svg" 
+            alt="الفوتيان للتجارة العامة والتوكيلات" 
+            className="h-14 md:h-16"
+          />
         </Link>
 
         {/* Desktop Navigation */}
