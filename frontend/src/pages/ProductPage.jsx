@@ -126,7 +126,7 @@ const ProductPage = () => {
             <div>
               <h1 
                 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
-                style={{ fontFamily: 'Tajawal, sans-serif' }}
+                style={{ fontFamily: 'Changa, sans-serif' }}
                 data-testid="product-name"
               >
                 {product.name_ar}
@@ -166,7 +166,7 @@ const ProductPage = () => {
               <div className="bg-white rounded-xl p-6 shadow-sm border">
                 <h3 
                   className="font-bold text-lg text-gray-900 mb-3"
-                  style={{ fontFamily: 'Tajawal, sans-serif' }}
+                  style={{ fontFamily: 'Changa, sans-serif' }}
                 >
                   للطلب والاستفسار
                 </h3>

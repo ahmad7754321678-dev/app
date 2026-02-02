@@ -20,10 +20,10 @@ const Header = () => {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3" data-testid="header-logo">
           <div className="w-12 h-12 border-2 border-primary-custom rounded-lg flex items-center justify-center">
-            <span className="text-xl font-bold text-primary-custom" style={{ fontFamily: 'Tajawal' }}>ف</span>
+            <span className="text-xl font-bold text-primary-custom" style={{ fontFamily: 'Changa' }}>ف</span>
           </div>
           <div className="hidden sm:block">
-            <h1 className="text-lg font-bold text-primary-custom" style={{ fontFamily: 'Tajawal, sans-serif' }}>
+            <h1 className="text-lg font-bold text-primary-custom" style={{ fontFamily: 'Changa, sans-serif' }}>
               محلات الفوتيان التجارية
             </h1>
             <p className="text-xs text-gray-500">إلكترونيات - مواد بناء - كهربائيات</p>

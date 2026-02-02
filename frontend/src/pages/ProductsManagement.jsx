@@ -177,7 +177,7 @@ const ProductsManagement = () => {
           <div>
             <h1 
               className="text-2xl md:text-3xl font-bold text-slate-900"
-              style={{ fontFamily: 'Tajawal, sans-serif' }}
+              style={{ fontFamily: 'Changa, sans-serif' }}
             >
               إدارة المنتجات
             </h1>
@@ -321,7 +321,7 @@ const ProductsManagement = () => {
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" aria-describedby="product-dialog-desc" data-testid="product-dialog">
             <DialogHeader>
-              <DialogTitle style={{ fontFamily: 'Tajawal, sans-serif' }}>
+              <DialogTitle style={{ fontFamily: 'Changa, sans-serif' }}>
                 {selectedProduct ? 'تعديل المنتج' : 'إضافة منتج جديد'}
               </DialogTitle>
               <p id="product-dialog-desc" className="sr-only">نموذج إضافة أو تعديل منتج</p>
@@ -462,7 +462,7 @@ const ProductsManagement = () => {
         <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
           <DialogContent data-testid="delete-dialog">
             <DialogHeader>
-              <DialogTitle style={{ fontFamily: 'Tajawal, sans-serif' }}>
+              <DialogTitle style={{ fontFamily: 'Changa, sans-serif' }}>
                 تأكيد الحذف
               </DialogTitle>
             </DialogHeader>

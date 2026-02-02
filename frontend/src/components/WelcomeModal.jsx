@@ -15,16 +15,16 @@ const WelcomeModal = ({ onClose }) => {
         </button>
 
         {/* Title */}
-        <h2 className="text-2xl font-bold text-primary-custom mb-4" style={{ fontFamily: 'Tajawal, sans-serif' }}>
+        <h2 className="text-2xl font-bold text-primary-custom mb-4" style={{ fontFamily: 'Changa, sans-serif' }}>
           أهلاً وسهلاً بكم
         </h2>
         
         {/* Logo placeholder */}
         <div className="w-24 h-24 mx-auto mb-4 border-2 border-gray-200 rounded-lg flex items-center justify-center bg-gray-50">
-          <span className="text-3xl font-bold text-primary-custom" style={{ fontFamily: 'Tajawal' }}>ف</span>
+          <span className="text-3xl font-bold text-primary-custom" style={{ fontFamily: 'Changa' }}>ف</span>
         </div>
 
-        <h3 className="text-xl font-bold text-primary-custom mb-2" style={{ fontFamily: 'Tajawal, sans-serif' }}>
+        <h3 className="text-xl font-bold text-primary-custom mb-2" style={{ fontFamily: 'Changa, sans-serif' }}>
           محلات الفوتيان التجارية
         </h3>
         

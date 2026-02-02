@@ -59,7 +59,7 @@ const HomePage = () => {
           <div className="max-w-2xl mr-auto md:mr-0 md:ml-auto text-right">
             <h1 
               className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6"
-              style={{ fontFamily: 'Tajawal, sans-serif' }}
+              style={{ fontFamily: 'Changa, sans-serif' }}
             >
               محلات الفوتيان التجارية
             </h1>
@@ -96,7 +96,7 @@ const HomePage = () => {
                 <div className="feature-icon">
                   <feature.icon className="w-7 h-7" />
                 </div>
-                <h3 className="font-bold text-gray-800 mb-1" style={{ fontFamily: 'Tajawal, sans-serif' }}>
+                <h3 className="font-bold text-gray-800 mb-1" style={{ fontFamily: 'Changa, sans-serif' }}>
                   {feature.title}
                 </h3>
                 <p className="text-sm text-gray-500">{feature.description}</p>
@@ -112,7 +112,7 @@ const HomePage = () => {
           <div className="text-center mb-12">
             <h2 
               className="text-3xl md:text-4xl font-black text-gray-900 mb-4"
-              style={{ fontFamily: 'Tajawal, sans-serif' }}
+              style={{ fontFamily: 'Changa, sans-serif' }}
             >
               الأقسام الرئيسية
             </h2>
@@ -156,7 +156,7 @@ const HomePage = () => {
                     <div className="category-card-content">
                       <h3 
                         className="text-xl font-bold text-gray-900 mb-2"
-                        style={{ fontFamily: 'Tajawal, sans-serif' }}
+                        style={{ fontFamily: 'Changa, sans-serif' }}
                       >
                         {category.name_ar}
                       </h3>
@@ -179,7 +179,7 @@ const HomePage = () => {
         <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 
             className="text-3xl md:text-4xl font-black text-gray-900 mb-6"
-            style={{ fontFamily: 'Tajawal, sans-serif' }}
+            style={{ fontFamily: 'Changa, sans-serif' }}
           >
             تواصل معنا
           </h2>

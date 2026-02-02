@@ -9,10 +9,10 @@ const Footer = () => {
           <div className="text-center md:text-right">
             <div className="flex items-center justify-center md:justify-start gap-3 mb-4">
               <div className="w-12 h-12 border-2 border-white/30 rounded-lg flex items-center justify-center">
-                <span className="text-xl font-bold text-white" style={{ fontFamily: 'Tajawal' }}>ف</span>
+                <span className="text-xl font-bold text-white" style={{ fontFamily: 'Changa' }}>ف</span>
               </div>
               <div>
-                <h3 className="text-lg font-bold" style={{ fontFamily: 'Tajawal, sans-serif' }}>
+                <h3 className="text-lg font-bold" style={{ fontFamily: 'Changa, sans-serif' }}>
                   محلات الفوتيان التجارية
                 </h3>
                 <p className="text-xs text-gray-400">إلكترونيات - مواد بناء - كهربائيات</p>
@@ -25,7 +25,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div className="text-center">
-            <h4 className="font-semibold mb-4 text-white" style={{ fontFamily: 'Tajawal, sans-serif' }}>
+            <h4 className="font-semibold mb-4 text-white" style={{ fontFamily: 'Changa, sans-serif' }}>
               الأقسام
             </h4>
             <ul className="space-y-2 text-gray-400 text-sm">
@@ -37,7 +37,7 @@ const Footer = () => {
 
           {/* Contact */}
           <div className="text-center md:text-left">
-            <h4 className="font-semibold mb-4 text-white" style={{ fontFamily: 'Tajawal, sans-serif' }}>
+            <h4 className="font-semibold mb-4 text-white" style={{ fontFamily: 'Changa, sans-serif' }}>
               تواصل معنا
             </h4>
             <ul className="space-y-3 text-gray-400 text-sm">

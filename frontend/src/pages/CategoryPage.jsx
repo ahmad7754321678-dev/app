@@ -60,7 +60,7 @@ const CategoryPage = () => {
           </div>
           <h1 
             className="text-3xl md:text-4xl font-bold"
-            style={{ fontFamily: 'Tajawal, sans-serif' }}
+            style={{ fontFamily: 'Changa, sans-serif' }}
             data-testid="category-title"
           >
             {categoryName}
@@ -87,7 +87,7 @@ const CategoryPage = () => {
               </div>
               <h3 
                 className="text-xl font-semibold text-gray-700 mb-2"
-                style={{ fontFamily: 'Tajawal, sans-serif' }}
+                style={{ fontFamily: 'Changa, sans-serif' }}
               >
                 لا توجد منتجات حالياً
               </h3>
@@ -135,7 +135,7 @@ const CategoryPage = () => {
                       <div className="p-4">
                         <h3 
                           className="font-semibold text-gray-900 mb-1 line-clamp-2"
-                          style={{ fontFamily: 'Tajawal, sans-serif' }}
+                          style={{ fontFamily: 'Changa, sans-serif' }}
                         >
                           {product.name_ar}
                         </h3>

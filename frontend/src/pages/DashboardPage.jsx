@@ -64,7 +64,7 @@ const DashboardPage = () => {
         <div className="mb-8">
           <h1 
             className="text-2xl md:text-3xl font-bold text-gray-900"
-            style={{ fontFamily: 'Tajawal, sans-serif' }}
+            style={{ fontFamily: 'Changa, sans-serif' }}
           >
             مرحباً، {user?.full_name}
           </h1>
@@ -102,7 +102,7 @@ const DashboardPage = () => {
         <div className="mb-8">
           <h2 
             className="text-xl font-semibold text-gray-900 mb-4"
-            style={{ fontFamily: 'Tajawal, sans-serif' }}
+            style={{ fontFamily: 'Changa, sans-serif' }}
           >
             الإجراءات السريعة
           </h2>
@@ -165,7 +165,7 @@ const DashboardPage = () => {
               <div>
                 <h3 
                   className="font-semibold text-lg mb-2"
-                  style={{ fontFamily: 'Tajawal, sans-serif' }}
+                  style={{ fontFamily: 'Changa, sans-serif' }}
                 >
                   محلات الفوتيان التجارية
                 </h3>

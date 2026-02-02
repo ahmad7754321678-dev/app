@@ -158,7 +158,7 @@ const CategoriesManagement = () => {
           <div>
             <h1 
               className="text-2xl md:text-3xl font-bold text-slate-900"
-              style={{ fontFamily: 'Tajawal, sans-serif' }}
+              style={{ fontFamily: 'Changa, sans-serif' }}
             >
               إدارة الأقسام
             </h1>
@@ -212,7 +212,7 @@ const CategoriesManagement = () => {
                 <CardContent className="p-4">
                   <h3 
                     className="font-semibold text-lg text-slate-900 mb-1"
-                    style={{ fontFamily: 'Tajawal, sans-serif' }}
+                    style={{ fontFamily: 'Changa, sans-serif' }}
                   >
                     {category.name_ar}
                   </h3>
@@ -256,7 +256,7 @@ const CategoriesManagement = () => {
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogContent className="max-w-lg" aria-describedby="category-dialog-desc" data-testid="category-dialog">
             <DialogHeader>
-              <DialogTitle style={{ fontFamily: 'Tajawal, sans-serif' }}>
+              <DialogTitle style={{ fontFamily: 'Changa, sans-serif' }}>
                 {selectedCategory ? 'تعديل القسم' : 'إضافة قسم جديد'}
               </DialogTitle>
               <p id="category-dialog-desc" className="sr-only">نموذج إضافة أو تعديل قسم</p>
@@ -347,7 +347,7 @@ const CategoriesManagement = () => {
         <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
           <DialogContent data-testid="delete-category-dialog">
             <DialogHeader>
-              <DialogTitle style={{ fontFamily: 'Tajawal, sans-serif' }}>
+              <DialogTitle style={{ fontFamily: 'Changa, sans-serif' }}>
                 تأكيد الحذف
               </DialogTitle>
             </DialogHeader>

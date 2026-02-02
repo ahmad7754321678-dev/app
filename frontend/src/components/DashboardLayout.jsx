@@ -41,9 +41,9 @@ const DashboardLayout = ({ children }) => {
       <div className="md:hidden fixed top-0 right-0 left-0 bg-[#1a1a1a] text-white p-4 z-50 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 border-2 border-white/30 rounded-lg flex items-center justify-center">
-            <span className="text-lg font-bold" style={{ fontFamily: 'Tajawal' }}>ف</span>
+            <span className="text-lg font-bold" style={{ fontFamily: 'Changa' }}>ف</span>
           </div>
-          <span className="font-bold" style={{ fontFamily: 'Tajawal, sans-serif' }}>لوحة التحكم</span>
+          <span className="font-bold" style={{ fontFamily: 'Changa, sans-serif' }}>لوحة التحكم</span>
         </div>
         <Button 
           variant="ghost" 
@@ -65,10 +65,10 @@ const DashboardLayout = ({ children }) => {
         <div className="mb-8 hidden md:block">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 border-2 border-white/30 rounded-lg flex items-center justify-center">
-              <span className="text-xl font-bold" style={{ fontFamily: 'Tajawal' }}>ف</span>
+              <span className="text-xl font-bold" style={{ fontFamily: 'Changa' }}>ف</span>
             </div>
             <div>
-              <h1 className="font-bold text-lg" style={{ fontFamily: 'Tajawal, sans-serif' }}>
+              <h1 className="font-bold text-lg" style={{ fontFamily: 'Changa, sans-serif' }}>
                 محلات الفوتيان
               </h1>
               <p className="text-xs text-gray-400">لوحة التحكم</p>

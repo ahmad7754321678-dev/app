@@ -138,7 +138,7 @@ const UsersManagement = () => {
           <div>
             <h1 
               className="text-2xl md:text-3xl font-bold text-slate-900"
-              style={{ fontFamily: 'Tajawal, sans-serif' }}
+              style={{ fontFamily: 'Changa, sans-serif' }}
             >
               إدارة المستخدمين
             </h1>
@@ -239,7 +239,7 @@ const UsersManagement = () => {
           <CardContent className="p-6">
             <h3 
               className="font-semibold text-slate-900 mb-4"
-              style={{ fontFamily: 'Tajawal, sans-serif' }}
+              style={{ fontFamily: 'Changa, sans-serif' }}
             >
               شرح الصلاحيات
             </h3>
@@ -273,7 +273,7 @@ const UsersManagement = () => {
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogContent data-testid="user-dialog">
             <DialogHeader>
-              <DialogTitle style={{ fontFamily: 'Tajawal, sans-serif' }}>
+              <DialogTitle style={{ fontFamily: 'Changa, sans-serif' }}>
                 {selectedUser ? 'تعديل المستخدم' : 'إضافة مستخدم جديد'}
               </DialogTitle>
             </DialogHeader>
@@ -344,7 +344,7 @@ const UsersManagement = () => {
         <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
           <DialogContent data-testid="delete-user-dialog">
             <DialogHeader>
-              <DialogTitle style={{ fontFamily: 'Tajawal, sans-serif' }}>
+              <DialogTitle style={{ fontFamily: 'Changa, sans-serif' }}>
                 تأكيد الحذف
               </DialogTitle>
             </DialogHeader>
