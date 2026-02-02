@@ -117,17 +117,9 @@ const LoginPage = () => {
             </form>
 
             <div className="mt-6 pt-6 border-t">
-              <p className="text-center text-sm text-gray-500">
-                بيانات الدخول الافتراضية للمدير
+              <p className="text-center text-sm text-gray-400">
+                للحصول على بيانات الدخول، تواصل مع المدير
               </p>
-              <div className="mt-2 p-3 bg-gray-50 rounded-lg text-sm">
-                <p className="text-gray-600">
-                  اسم المستخدم: <span className="text-primary-custom font-mono">admin</span>
-                </p>
-                <p className="text-gray-600">
-                  كلمة المرور: <span className="text-primary-custom font-mono">admin123</span>
-                </p>
-              </div>
             </div>
           </CardContent>
         </Card>
