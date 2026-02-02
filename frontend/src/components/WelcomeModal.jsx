@@ -19,14 +19,12 @@ const WelcomeModal = ({ onClose }) => {
           أهلاً وسهلاً بكم
         </h2>
         
-        {/* Logo placeholder */}
-        <div className="w-24 h-24 mx-auto mb-4 border-2 border-gray-200 rounded-lg flex items-center justify-center bg-gray-50">
-          <span className="text-3xl font-bold text-primary-custom" style={{ fontFamily: 'Changa' }}>ف</span>
-        </div>
-
-        <h3 className="text-xl font-bold text-primary-custom mb-2" style={{ fontFamily: 'Changa, sans-serif' }}>
-          محلات الفوتيان التجارية
-        </h3>
+        {/* Logo */}
+        <img 
+          src="/images/logo.svg" 
+          alt="الفوتيان للتجارة العامة والتوكيلات" 
+          className="h-20 mx-auto mb-4"
+        />
         
         <p className="text-gray-600 mb-6 leading-relaxed">
           نرحب بكم في متجرنا الإلكتروني
