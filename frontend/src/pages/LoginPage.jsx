@@ -51,9 +51,11 @@ const LoginPage = () => {
 
         <Card className="shadow-lg">
           <CardHeader className="text-center pb-2">
-            <div className="w-16 h-16 mx-auto border-2 border-primary-custom rounded-lg flex items-center justify-center mb-4">
-              <span className="text-2xl font-bold text-primary-custom" style={{ fontFamily: 'Changa' }}>ف</span>
-            </div>
+            <img 
+              src="/images/logo.svg" 
+              alt="الفوتيان للتجارة العامة والتوكيلات" 
+              className="h-16 mx-auto mb-4"
+            />
             <CardTitle 
               className="text-2xl text-gray-900"
               style={{ fontFamily: 'Changa, sans-serif' }}
