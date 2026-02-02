@@ -383,12 +383,48 @@ async def get_stats(current_user: dict = Depends(get_current_user)):
     products_count = await db.products.count_documents({})
     categories_count = await db.categories.count_documents({})
     users_count = await db.users.count_documents({})
+    expenses_count = await db.expenses.count_documents({})
+    
+    # Calculate profit margin
+    products = await db.products.find({}, {'_id': 0, 'price': 1, 'cost_price': 1, 'stock': 1}).to_list(1000)
+    total_profit = sum((p.get('price', 0) - p.get('cost_price', 0)) * p.get('stock', 0) for p in products)
+    total_revenue = sum(p.get('price', 0) * p.get('stock', 0) for p in products)
+    
+    # Calculate total expenses
+    expenses = await db.expenses.find({}, {'_id': 0, 'amount': 1}).to_list(1000)
+    total_expenses = sum(e.get('amount', 0) for e in expenses)
     
     return {
         "products_count": products_count,
         "categories_count": categories_count,
-        "users_count": users_count
+        "users_count": users_count,
+        "expenses_count": expenses_count,
+        "total_profit": total_profit,
+        "total_revenue": total_revenue,
+        "total_expenses": total_expenses
     }
+
+# ==================== EXPENSES ROUTES ====================
+
+@api_router.get("/expenses", response_model=List[dict])
+async def get_expenses(current_user: dict = Depends(require_role([UserRole.ADMIN]))):
+    expenses = await db.expenses.find({}, {'_id': 0}).to_list(1000)
+    return expenses
+
+@api_router.post("/expenses", response_model=dict)
+async def create_expense(expense_data: ExpenseCreate, current_user: dict = Depends(require_role([UserRole.ADMIN]))):
+    expense = Expense(**expense_data.model_dump())
+    exp_dict = expense.model_dump()
+    exp_dict['created_at'] = exp_dict['created_at'].isoformat()
+    await db.expenses.insert_one(exp_dict)
+    return {k: v for k, v in exp_dict.items() if k != '_id'}
+
+@api_router.delete("/expenses/{expense_id}")
+async def delete_expense(expense_id: str, current_user: dict = Depends(require_role([UserRole.ADMIN]))):
+    result = await db.expenses.delete_one({'id': expense_id})
+    if result.deleted_count == 0:
+        raise HTTPException(status_code=404, detail="المصروف غير موجود")
+    return {"message": "تم حذف المصروف بنجاح"}
 
 # ==================== SEED DEFAULT DATA ====================
 
