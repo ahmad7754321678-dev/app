@@ -7,16 +7,12 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <div className="text-center md:text-right">
-            <div className="flex items-center justify-center md:justify-start gap-3 mb-4">
-              <div className="w-12 h-12 border-2 border-white/30 rounded-lg flex items-center justify-center">
-                <span className="text-xl font-bold text-white" style={{ fontFamily: 'Changa' }}>ف</span>
-              </div>
-              <div>
-                <h3 className="text-lg font-bold" style={{ fontFamily: 'Changa, sans-serif' }}>
-                  محلات الفوتيان التجارية
-                </h3>
-                <p className="text-xs text-gray-400">إلكترونيات - مواد بناء - كهربائيات</p>
-              </div>
+            <div className="flex items-center justify-center md:justify-start mb-4">
+              <img 
+                src="/images/logo.svg" 
+                alt="الفوتيان للتجارة العامة والتوكيلات" 
+                className="h-14 brightness-0 invert"
+              />
             </div>
             <p className="text-gray-400 text-sm">
               وجهتكم الأولى للإلكترونيات ومواد البناء والكهربائيات بأسعار منافسة وجودة عالية
