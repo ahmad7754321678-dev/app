@@ -6,7 +6,6 @@ import {
   Users, 
   FolderOpen, 
   LogOut, 
-  Store,
   Home,
   Menu,
   X
@@ -37,14 +36,14 @@ const DashboardLayout = ({ children }) => {
   const isActive = (path) => location.pathname === path;
 
   return (
-    <div className="min-h-screen bg-slate-50" dir="rtl">
+    <div className="min-h-screen bg-[#0a0a0f]" dir="rtl">
       {/* Mobile Header */}
-      <div className="md:hidden fixed top-0 right-0 left-0 bg-slate-900 text-white p-4 z-50 flex items-center justify-between">
+      <div className="md:hidden fixed top-0 right-0 left-0 glass-dark p-4 z-50 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-orange-500 rounded-lg flex items-center justify-center">
-            <Store className="w-5 h-5 text-white" />
+          <div className="logo-f w-10 h-10 text-xl font-english">
+            F
           </div>
-          <span className="font-bold" style={{ fontFamily: 'Tajawal, sans-serif' }}>لوحة التحكم</span>
+          <span className="font-bold text-white" style={{ fontFamily: 'Tajawal, sans-serif' }}>لوحة التحكم</span>
         </div>
         <Button 
           variant="ghost" 
@@ -59,28 +58,28 @@ const DashboardLayout = ({ children }) => {
 
       {/* Sidebar */}
       <aside 
-        className={`dashboard-sidebar ${sidebarOpen ? 'open' : ''}`}
+        className={`fixed right-0 top-0 bottom-0 w-72 dashboard-sidebar p-6 z-40 transform transition-transform duration-300 ${sidebarOpen ? 'translate-x-0' : 'translate-x-full md:translate-x-0'}`}
         data-testid="dashboard-sidebar"
       >
         {/* Logo */}
         <div className="mb-8 hidden md:block">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-orange-500 rounded-xl flex items-center justify-center">
-              <Store className="w-6 h-6 text-white" />
+            <div className="logo-f w-14 h-14 text-3xl font-english">
+              F
             </div>
             <div>
-              <h1 className="font-bold text-lg" style={{ fontFamily: 'Tajawal, sans-serif' }}>
+              <h1 className="font-bold text-lg text-white" style={{ fontFamily: 'Tajawal, sans-serif' }}>
                 محلات الفوتيان
               </h1>
-              <p className="text-xs text-slate-400">لوحة التحكم</p>
+              <p className="text-xs text-purple-400">لوحة التحكم</p>
             </div>
           </div>
         </div>
 
         {/* User Info */}
-        <div className="mb-6 p-3 bg-slate-800 rounded-lg">
-          <p className="font-medium">{user?.full_name}</p>
-          <p className="text-xs text-slate-400">
+        <div className="mb-6 p-4 glass rounded-xl">
+          <p className="font-medium text-white">{user?.full_name}</p>
+          <p className="text-xs text-purple-400">
             {user?.role === 'admin' ? 'مدير' : user?.role === 'employee' ? 'موظف' : 'مشاهد'}
           </p>
         </div>
@@ -123,14 +122,14 @@ const DashboardLayout = ({ children }) => {
       </aside>
 
       {/* Main Content */}
-      <main className="dashboard-content pt-16 md:pt-0">
+      <main className="md:mr-72 min-h-screen pt-20 md:pt-8 p-6">
         {children}
       </main>
 
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div 
-          className="md:hidden fixed inset-0 bg-black/50 z-30"
+          className="md:hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-30"
           onClick={() => setSidebarOpen(false)}
         />
       )}

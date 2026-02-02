@@ -38,22 +38,25 @@ const DashboardPage = () => {
       icon: Package, 
       label: "المنتجات", 
       value: stats.products_count,
-      color: "bg-blue-500",
-      bgColor: "bg-blue-50"
+      gradient: "from-cyan-500 to-blue-600",
+      bgColor: "bg-cyan-500/10",
+      iconColor: "text-cyan-400"
     },
     { 
       icon: FolderOpen, 
       label: "الأقسام", 
       value: stats.categories_count,
-      color: "bg-orange-500",
-      bgColor: "bg-orange-50"
+      gradient: "from-amber-500 to-orange-600",
+      bgColor: "bg-amber-500/10",
+      iconColor: "text-amber-400"
     },
     { 
       icon: Users, 
       label: "المستخدمين", 
       value: stats.users_count,
-      color: "bg-green-500",
-      bgColor: "bg-green-50"
+      gradient: "from-purple-500 to-pink-600",
+      bgColor: "bg-purple-500/10",
+      iconColor: "text-purple-400"
     },
   ];
 
@@ -63,12 +66,12 @@ const DashboardPage = () => {
         {/* Header */}
         <div className="mb-8">
           <h1 
-            className="text-2xl md:text-3xl font-bold text-slate-900"
+            className="text-3xl md:text-4xl font-black"
             style={{ fontFamily: 'Tajawal, sans-serif' }}
           >
-            مرحباً، {user?.full_name}
+            <span className="gradient-text">مرحباً، {user?.full_name}</span>
           </h1>
-          <p className="text-slate-500 mt-1">
+          <p className="text-gray-500 mt-2">
             {user?.role === 'admin' ? 'أنت تدير النظام بصلاحيات كاملة' : 
              user?.role === 'employee' ? 'يمكنك إدارة المنتجات والأقسام' : 
              'يمكنك مشاهدة البيانات فقط'}
@@ -78,19 +81,21 @@ const DashboardPage = () => {
         {/* Stats Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {statCards.map((stat, index) => (
-            <Card key={index} className="stats-card" data-testid={`stat-${stat.label}`}>
+            <Card key={index} className="stats-card overflow-hidden" data-testid={`stat-${stat.label}`}>
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="stat-label mb-1">{stat.label}</p>
+                    <p className="text-gray-500 text-sm mb-1">{stat.label}</p>
                     {loading ? (
-                      <div className="h-10 w-16 bg-slate-200 rounded animate-pulse"></div>
+                      <div className="h-10 w-16 bg-white/5 rounded animate-pulse"></div>
                     ) : (
-                      <p className="stat-value">{stat.value}</p>
+                      <p className={`text-4xl font-black bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent`}>
+                        {stat.value}
+                      </p>
                     )}
                   </div>
-                  <div className={`w-14 h-14 ${stat.bgColor} rounded-xl flex items-center justify-center`}>
-                    <stat.icon className={`w-7 h-7 ${stat.color.replace('bg-', 'text-')}`} />
+                  <div className={`w-16 h-16 ${stat.bgColor} rounded-2xl flex items-center justify-center`}>
+                    <stat.icon className={`w-8 h-8 ${stat.iconColor}`} />
                   </div>
                 </div>
               </CardContent>
@@ -101,36 +106,36 @@ const DashboardPage = () => {
         {/* Quick Actions */}
         <div className="mb-8">
           <h2 
-            className="text-xl font-semibold text-slate-900 mb-4"
+            className="text-xl font-bold text-white mb-4"
             style={{ fontFamily: 'Tajawal, sans-serif' }}
           >
-            الإجراءات السريعة
+            <span className="gradient-text">الإجراءات السريعة</span>
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {user?.role !== 'viewer' && (
               <>
                 <a href="/dashboard/products">
-                  <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+                  <Card className="glass cursor-pointer hover:border-cyan-500/50 transition-all group">
                     <CardContent className="p-6 flex items-center gap-4">
-                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                        <Package className="w-6 h-6 text-blue-600" />
+                      <div className="w-14 h-14 bg-cyan-500/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Package className="w-7 h-7 text-cyan-400" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-slate-900">إدارة المنتجات</h3>
-                        <p className="text-sm text-slate-500">إضافة وتعديل المنتجات</p>
+                        <h3 className="font-semibold text-white">إدارة المنتجات</h3>
+                        <p className="text-sm text-gray-500">إضافة وتعديل المنتجات</p>
                       </div>
                     </CardContent>
                   </Card>
                 </a>
                 <a href="/dashboard/categories">
-                  <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+                  <Card className="glass cursor-pointer hover:border-amber-500/50 transition-all group">
                     <CardContent className="p-6 flex items-center gap-4">
-                      <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-                        <FolderOpen className="w-6 h-6 text-orange-600" />
+                      <div className="w-14 h-14 bg-amber-500/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <FolderOpen className="w-7 h-7 text-amber-400" />
                       </div>
                       <div>
-                        <h3 className="font-semibold text-slate-900">إدارة الأقسام</h3>
-                        <p className="text-sm text-slate-500">إضافة وتعديل الأقسام</p>
+                        <h3 className="font-semibold text-white">إدارة الأقسام</h3>
+                        <p className="text-sm text-gray-500">إضافة وتعديل الأقسام</p>
                       </div>
                     </CardContent>
                   </Card>
@@ -139,14 +144,14 @@ const DashboardPage = () => {
             )}
             {user?.role === 'admin' && (
               <a href="/dashboard/users">
-                <Card className="cursor-pointer hover:shadow-lg transition-shadow">
+                <Card className="glass cursor-pointer hover:border-purple-500/50 transition-all group">
                   <CardContent className="p-6 flex items-center gap-4">
-                    <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                      <Users className="w-6 h-6 text-green-600" />
+                    <div className="w-14 h-14 bg-purple-500/10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                      <Users className="w-7 h-7 text-purple-400" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-900">إدارة المستخدمين</h3>
-                      <p className="text-sm text-slate-500">إضافة وتعديل المستخدمين</p>
+                      <h3 className="font-semibold text-white">إدارة المستخدمين</h3>
+                      <p className="text-sm text-gray-500">إضافة وتعديل المستخدمين</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -156,20 +161,20 @@ const DashboardPage = () => {
         </div>
 
         {/* Info Box */}
-        <Card className="bg-slate-900 text-white">
+        <Card className="glass border-purple-500/30">
           <CardContent className="p-6">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center shrink-0">
-                <TrendingUp className="w-6 h-6" />
+              <div className="w-14 h-14 bg-gradient-to-br from-purple-500 to-cyan-500 rounded-xl flex items-center justify-center shrink-0">
+                <TrendingUp className="w-7 h-7 text-white" />
               </div>
               <div>
                 <h3 
-                  className="font-semibold text-lg mb-2"
+                  className="font-bold text-xl text-white mb-2"
                   style={{ fontFamily: 'Tajawal, sans-serif' }}
                 >
                   محلات الفوتيان للتجارة والتوكيلات
                 </h3>
-                <p className="text-slate-300 text-sm">
+                <p className="text-gray-400 text-sm">
                   نظام إدارة المتجر الإلكتروني - يمكنك من هنا إدارة جميع المنتجات والأقسام والمستخدمين بكل سهولة
                 </p>
               </div>
