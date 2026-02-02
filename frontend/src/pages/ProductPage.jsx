@@ -37,15 +37,15 @@ const ProductPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#0a0a0f]">
+      <div className="min-h-screen bg-gray-50">
         <Header />
-        <div className="max-w-7xl mx-auto px-6 pt-32 pb-12">
+        <div className="max-w-7xl mx-auto px-6 py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div className="aspect-square bg-white/5 rounded-3xl animate-pulse"></div>
+            <div className="aspect-square bg-gray-200 rounded-xl animate-pulse"></div>
             <div className="space-y-4">
-              <div className="h-10 bg-white/5 rounded-xl animate-pulse w-3/4"></div>
-              <div className="h-8 bg-white/5 rounded-xl animate-pulse w-1/2"></div>
-              <div className="h-32 bg-white/5 rounded-xl animate-pulse"></div>
+              <div className="h-10 bg-gray-200 rounded animate-pulse w-3/4"></div>
+              <div className="h-8 bg-gray-200 rounded animate-pulse w-1/2"></div>
+              <div className="h-32 bg-gray-200 rounded animate-pulse"></div>
             </div>
           </div>
         </div>
@@ -56,18 +56,14 @@ const ProductPage = () => {
 
   if (!product) {
     return (
-      <div className="min-h-screen bg-[#0a0a0f]">
+      <div className="min-h-screen bg-gray-50">
         <Header />
-        <div className="max-w-7xl mx-auto px-6 pt-32 pb-20 text-center">
-          <div className="glass rounded-3xl p-12">
-            <Package className="w-20 h-20 mx-auto text-purple-400 mb-6" />
-            <h2 className="text-2xl font-bold text-white mb-4">المنتج غير موجود</h2>
-            <Link to="/">
-              <Button className="bg-gradient-to-r from-purple-600 to-cyan-600 rounded-full">
-                العودة للرئيسية
-              </Button>
-            </Link>
-          </div>
+        <div className="max-w-7xl mx-auto px-6 py-20 text-center">
+          <Package className="w-20 h-20 mx-auto text-gray-300 mb-6" />
+          <h2 className="text-2xl font-bold text-gray-700 mb-4">المنتج غير موجود</h2>
+          <Link to="/">
+            <Button className="bg-primary-custom hover:bg-[#7a1526]">العودة للرئيسية</Button>
+          </Link>
         </div>
         <Footer />
       </div>
@@ -75,35 +71,35 @@ const ProductPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f]" data-testid="product-page">
+    <div className="min-h-screen bg-gray-50" data-testid="product-page">
       <Header />
       <WhatsAppButton />
       
       {/* Breadcrumb */}
-      <section className="pt-28 pb-4">
+      <section className="bg-white border-b py-4">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center gap-2 text-sm text-gray-500">
-            <Link to="/" className="hover:text-white transition-colors">الرئيسية</Link>
+            <Link to="/" className="hover:text-primary-custom transition-colors">الرئيسية</Link>
             <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             {category && (
               <>
-                <Link to={`/category/${category.name}`} className="hover:text-purple-400 transition-colors">
+                <Link to={`/category/${category.name}`} className="hover:text-primary-custom transition-colors">
                   {category.name_ar}
                 </Link>
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </>
             )}
-            <span className="text-white">{product.name_ar}</span>
+            <span className="text-gray-900">{product.name_ar}</span>
           </div>
         </div>
       </section>
 
       {/* Product Details */}
-      <section className="py-12 pb-24">
+      <section className="py-12">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             {/* Product Image */}
-            <div className="glass rounded-3xl overflow-hidden aspect-square relative" data-testid="product-image">
+            <div className="bg-white rounded-xl overflow-hidden shadow-sm aspect-square relative" data-testid="product-image">
               {product.image_url ? (
                 <img 
                   src={product.image_url}
@@ -116,20 +112,20 @@ const ProductPage = () => {
                 />
               ) : null}
               <div 
-                className={`w-full h-full flex flex-col items-center justify-center ${product.image_url ? 'hidden' : ''}`}
+                className={`w-full h-full flex flex-col items-center justify-center bg-gray-100 ${product.image_url ? 'hidden' : ''}`}
               >
-                <ImageOff className="w-24 h-24 text-gray-600 mb-4" />
-                <p className="text-gray-500">لا توجد صورة</p>
+                <ImageOff className="w-20 h-20 text-gray-300 mb-4" />
+                <p className="text-gray-400">لا توجد صورة</p>
               </div>
               {product.stock === 0 && (
-                <Badge className="absolute top-6 right-6 bg-red-500 text-lg py-2 px-6">غير متوفر</Badge>
+                <Badge className="absolute top-4 right-4 bg-red-500 text-lg py-2 px-4">غير متوفر</Badge>
               )}
             </div>
 
             {/* Product Info */}
-            <div className="flex flex-col justify-center">
+            <div>
               <h1 
-                className="text-4xl md:text-5xl font-black text-white mb-6"
+                className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
                 style={{ fontFamily: 'Tajawal, sans-serif' }}
                 data-testid="product-name"
               >
@@ -137,15 +133,15 @@ const ProductPage = () => {
               </h1>
               
               {product.price > 0 && (
-                <p className="text-4xl font-bold gradient-text mb-8" data-testid="product-price">
-                  {product.price.toLocaleString()} <span className="text-2xl">ر.ي</span>
+                <p className="text-3xl font-bold text-primary-custom mb-6" data-testid="product-price">
+                  {product.price.toLocaleString()} ر.ي
                 </p>
               )}
 
               {product.description && (
-                <div className="mb-8">
-                  <h3 className="font-semibold text-purple-400 mb-3">الوصف</h3>
-                  <p className="text-gray-400 leading-relaxed text-lg" data-testid="product-description">
+                <div className="mb-6">
+                  <h3 className="font-semibold text-gray-700 mb-2">الوصف</h3>
+                  <p className="text-gray-600 leading-relaxed" data-testid="product-description">
                     {product.description}
                   </p>
                 </div>
@@ -154,34 +150,33 @@ const ProductPage = () => {
               {/* Stock Status */}
               <div className="mb-8">
                 {product.stock > 0 ? (
-                  <div className="flex items-center gap-3 text-green-400">
-                    <CheckCircle className="w-6 h-6" />
-                    <span className="text-lg">متوفر في المخزون ({product.stock} قطعة)</span>
+                  <div className="flex items-center gap-2 text-green-600">
+                    <CheckCircle className="w-5 h-5" />
+                    <span>متوفر في المخزون ({product.stock} قطعة)</span>
                   </div>
                 ) : (
-                  <div className="flex items-center gap-3 text-red-400">
-                    <Package className="w-6 h-6" />
-                    <span className="text-lg">غير متوفر حالياً</span>
+                  <div className="flex items-center gap-2 text-red-500">
+                    <Package className="w-5 h-5" />
+                    <span>غير متوفر حالياً</span>
                   </div>
                 )}
               </div>
 
               {/* Contact CTA */}
-              <div className="glass rounded-2xl p-6">
+              <div className="bg-white rounded-xl p-6 shadow-sm border">
                 <h3 
-                  className="font-bold text-xl text-white mb-3"
+                  className="font-bold text-lg text-gray-900 mb-3"
                   style={{ fontFamily: 'Tajawal, sans-serif' }}
                 >
                   للطلب والاستفسار
                 </h3>
-                <p className="text-gray-400 text-sm mb-6">
+                <p className="text-gray-500 text-sm mb-4">
                   تواصل معنا الآن للحصول على أفضل العروض والأسعار
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <a href="https://wa.me/967738222517" target="_blank" rel="noopener noreferrer" className="flex-1">
                     <Button 
-                      size="lg" 
-                      className="w-full bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 rounded-xl"
+                      className="w-full bg-green-500 hover:bg-green-600"
                       data-testid="product-whatsapp-btn"
                     >
                       <MessageCircle className="w-5 h-5 ml-2" />
@@ -190,13 +185,12 @@ const ProductPage = () => {
                   </a>
                   <a href="tel:738222517" className="flex-1">
                     <Button 
-                      size="lg" 
                       variant="outline"
-                      className="w-full border-purple-500/50 text-purple-400 hover:bg-purple-500/20 rounded-xl"
+                      className="w-full border-primary-custom text-primary-custom hover:bg-primary-custom hover:text-white"
                       data-testid="product-contact-btn"
                     >
                       <Phone className="w-5 h-5 ml-2" />
-                      <span dir="ltr" className="font-english">738222517</span>
+                      <span dir="ltr">738222517</span>
                     </Button>
                   </a>
                 </div>

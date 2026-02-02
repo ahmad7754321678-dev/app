@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { Button } from "@/components/ui/button";
-import { Smartphone, Zap, Hammer, ArrowLeft, Phone, Star, Shield, Truck, Sparkles } from "lucide-react";
+import { Truck, Shield, Clock, HeadphonesIcon, ArrowLeft, Smartphone, Zap, Hammer } from "lucide-react";
 
 const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -15,34 +15,10 @@ const iconMap = {
   Hammer: Hammer,
 };
 
-const categoryColors = {
-  electronics: { 
-    gradient: "from-cyan-500 to-blue-600", 
-    glow: "glow-cyan",
-    border: "border-cyan-500/30 hover:border-cyan-500/60",
-    icon: "text-cyan-400",
-    bg: "bg-cyan-500/10"
-  },
-  electricals: { 
-    gradient: "from-amber-500 to-orange-600", 
-    glow: "glow-amber",
-    border: "border-amber-500/30 hover:border-amber-500/60",
-    icon: "text-amber-400",
-    bg: "bg-amber-500/10"
-  },
-  building_materials: { 
-    gradient: "from-purple-500 to-pink-600", 
-    glow: "glow-purple",
-    border: "border-purple-500/30 hover:border-purple-500/60",
-    icon: "text-purple-400",
-    bg: "bg-purple-500/10"
-  },
-};
-
 const defaultImages = {
-  electronics: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800",
-  electricals: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=800",
-  building_materials: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800",
+  electronics: "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600",
+  electricals: "https://images.unsplash.com/photo-1621905252507-b35492cc74b4?w=600",
+  building_materials: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600",
 };
 
 const HomePage = () => {
@@ -66,74 +42,61 @@ const HomePage = () => {
   }, []);
 
   const features = [
-    { icon: Star, title: "جودة عالية", description: "منتجات أصلية ومضمونة", color: "text-amber-400" },
-    { icon: Shield, title: "ضمان شامل", description: "ضمان على جميع المنتجات", color: "text-cyan-400" },
-    { icon: Truck, title: "توصيل سريع", description: "توصيل لجميع المناطق", color: "text-purple-400" },
+    { icon: Truck, title: "توصيل سريع", description: "توصيل لجميع المناطق" },
+    { icon: Shield, title: "ضمان الجودة", description: "منتجات أصلية 100%" },
+    { icon: Clock, title: "خدمة 24/7", description: "نعمل على مدار الساعة" },
+    { icon: HeadphonesIcon, title: "دعم فني", description: "فريق متخصص لمساعدتك" },
   ];
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f]" data-testid="home-page">
+    <div className="min-h-screen bg-white" data-testid="home-page">
       <Header />
       <WhatsAppButton />
       
       {/* Hero Section */}
-      <section className="hero-gradient min-h-screen flex items-center justify-center pt-20 relative noise" data-testid="hero-section">
-        <div className="max-w-7xl mx-auto px-6 py-20 relative z-10">
-          <div className="text-center mb-16">
-            {/* Logo */}
-            <div className="logo-f mx-auto mb-8 w-28 h-28 text-6xl font-english animate-float">
-              F
-            </div>
-            
+      <section className="hero-section" data-testid="hero-section">
+        <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 relative z-10">
+          <div className="max-w-2xl mr-auto md:mr-0 md:ml-auto text-right">
             <h1 
-              className="text-5xl md:text-7xl font-black mb-6 animate-slide-up"
+              className="text-4xl md:text-5xl lg:text-6xl font-black text-white mb-6"
               style={{ fontFamily: 'Tajawal, sans-serif' }}
             >
-              <span className="gradient-text">محلات الفوتيان</span>
-              <span className="block text-3xl md:text-4xl mt-4 gradient-text-gold">للتجارة والتوكيلات</span>
+              محلات الفوتيان التجارية
             </h1>
-            
-            <p className="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto animate-fade-in">
-              وجهتك الأولى لشراء الإلكترونيات والكهربائيات ومواد البناء بأعلى جودة وأفضل الأسعار
+            <p className="text-lg md:text-xl text-white/90 mb-8 leading-relaxed">
+              وجهتكم الأولى للإلكترونيات ومواد البناء والكهربائيات بأسعار منافسة وجودة عالية
             </p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up">
-              <a href="#categories">
-                <Button 
-                  size="lg" 
-                  className="bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700 text-white px-10 py-6 text-lg rounded-full animate-pulse-glow"
-                  data-testid="browse-products-btn"
-                >
-                  <Sparkles className="w-5 h-5 ml-2" />
-                  تصفح المنتجات
-                </Button>
-              </a>
-              <a href="https://wa.me/967738222517" target="_blank" rel="noopener noreferrer">
-                <Button 
-                  size="lg" 
-                  variant="outline" 
-                  className="border-green-500/50 text-green-400 hover:bg-green-500/20 px-10 py-6 text-lg rounded-full"
-                  data-testid="whatsapp-hero-btn"
-                >
-                  <Phone className="w-5 h-5 ml-2" />
-                  <span dir="ltr" className="font-english">738222517</span>
-                </Button>
-              </a>
-            </div>
-          </div>
-
-          {/* Features */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-            {features.map((feature, index) => (
-              <div 
-                key={index} 
-                className="glass rounded-2xl p-6 text-center hover:scale-105 transition-transform"
-                style={{ animationDelay: `${index * 0.1}s` }}
+            <a href="#categories">
+              <Button 
+                className="btn-outline text-lg px-8 py-6"
+                data-testid="browse-products-btn"
               >
-                <div className={`w-14 h-14 mx-auto mb-4 rounded-xl bg-white/5 flex items-center justify-center`}>
-                  <feature.icon className={`w-7 h-7 ${feature.color}`} />
+                تصفح المنتجات
+                <ArrowLeft className="w-5 h-5 mr-2 rtl:rotate-180" />
+              </Button>
+            </a>
+          </div>
+        </div>
+        
+        {/* Hero Image */}
+        <div className="hero-image-container hidden lg:flex items-center justify-center">
+          <div className="text-center text-white/70">
+            <Smartphone className="w-16 h-16 mx-auto mb-2 opacity-50" />
+            <p className="text-sm">صورة المتجر</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section className="py-12 bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {features.map((feature, index) => (
+              <div key={index} className="feature-card">
+                <div className="feature-icon">
+                  <feature.icon className="w-7 h-7" />
                 </div>
-                <h3 className="font-bold text-white mb-1" style={{ fontFamily: 'Tajawal, sans-serif' }}>
+                <h3 className="font-bold text-gray-800 mb-1" style={{ fontFamily: 'Tajawal, sans-serif' }}>
                   {feature.title}
                 </h3>
                 <p className="text-sm text-gray-500">{feature.description}</p>
@@ -141,82 +104,68 @@ const HomePage = () => {
             ))}
           </div>
         </div>
-        
-        {/* Decorative Elements */}
-        <div className="absolute top-1/4 right-10 w-72 h-72 bg-purple-600/20 rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-1/4 left-10 w-96 h-96 bg-cyan-600/15 rounded-full blur-[120px]"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-[150px]"></div>
       </section>
 
-      {/* Categories Section - Horizontal Layout */}
-      <section id="categories" className="py-24 relative" data-testid="categories-section">
+      {/* Categories Section */}
+      <section id="categories" className="categories-section" data-testid="categories-section">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 
-              className="text-4xl md:text-5xl font-black mb-4"
+              className="text-3xl md:text-4xl font-black text-gray-900 mb-4"
               style={{ fontFamily: 'Tajawal, sans-serif' }}
             >
-              <span className="gradient-text">أقسامنا</span>
+              الأقسام الرئيسية
             </h2>
-            <p className="text-gray-500 max-w-xl mx-auto">
-              اكتشف مجموعتنا الواسعة من المنتجات عالية الجودة
+            <p className="text-gray-600 max-w-xl mx-auto">
+              اكتشف مجموعتنا الواسعة من المنتجات عالية الجودة في مختلف الأقسام
             </p>
           </div>
 
           {loading ? (
-            <div className="flex gap-6 overflow-hidden">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="flex-1 min-w-[300px] h-64 bg-white/5 rounded-3xl animate-pulse"></div>
+                <div key={i} className="h-80 bg-gray-200 rounded-xl animate-pulse"></div>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              {categories.map((category, index) => {
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {categories.map((category) => {
                 const IconComponent = iconMap[category.icon] || Smartphone;
-                const colors = categoryColors[category.name] || categoryColors.electronics;
                 const imageUrl = category.image_url || defaultImages[category.name] || defaultImages.electronics;
                 
                 return (
                   <Link 
                     key={category.id} 
                     to={`/category/${category.name}`}
-                    className={`category-card-horizontal group relative h-72 ${colors.border}`}
+                    className="category-card group"
                     data-testid={`category-card-${category.name}`}
-                    style={{ animationDelay: `${index * 0.15}s` }}
                   >
-                    {/* Background Image */}
-                    <div className="absolute inset-0 overflow-hidden rounded-3xl">
+                    <div className="relative overflow-hidden">
                       <img 
                         src={imageUrl}
                         alt={category.name_ar}
-                        className="w-full h-full object-cover opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-700"
+                        className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-500"
                         onError={(e) => {
                           e.target.src = defaultImages.electronics;
                         }}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent"></div>
-                    </div>
-                    
-                    {/* Content */}
-                    <div className="relative h-full flex flex-col justify-end p-6 z-10">
-                      <div className={`w-16 h-16 rounded-2xl ${colors.bg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
-                        <IconComponent className={`w-8 h-8 ${colors.icon}`} />
+                      <div className="absolute top-4 right-4 w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-lg">
+                        <IconComponent className="w-6 h-6 text-primary-custom" />
                       </div>
+                    </div>
+                    <div className="category-card-content">
                       <h3 
-                        className="text-2xl font-bold text-white mb-2"
+                        className="text-xl font-bold text-gray-900 mb-2"
                         style={{ fontFamily: 'Tajawal, sans-serif' }}
                       >
                         {category.name_ar}
                       </h3>
-                      <p className="text-gray-400 text-sm mb-4">{category.description}</p>
-                      <div className="flex items-center gap-2 text-sm">
-                        <span className={`${colors.icon}`}>استعرض المنتجات</span>
-                        <ArrowLeft className={`w-4 h-4 ${colors.icon} group-hover:-translate-x-2 transition-transform rtl:rotate-180`} />
-                      </div>
+                      <p className="text-gray-500 text-sm mb-4">{category.description}</p>
+                      <span className="text-primary-custom font-medium inline-flex items-center gap-2 group-hover:gap-3 transition-all">
+                        تصفح القسم
+                        <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+                      </span>
                     </div>
-                    
-                    {/* Glow Effect on Hover */}
-                    <div className={`absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity bg-gradient-to-br ${colors.gradient} blur-xl -z-10`}></div>
                   </Link>
                 );
               })}
@@ -226,23 +175,21 @@ const HomePage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-purple-900/20 via-transparent to-cyan-900/20"></div>
-        <div className="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <section className="py-16 bg-white">
+        <div className="max-w-4xl mx-auto px-6 text-center">
           <h2 
-            className="text-4xl md:text-5xl font-black mb-6"
+            className="text-3xl md:text-4xl font-black text-gray-900 mb-6"
             style={{ fontFamily: 'Tajawal, sans-serif' }}
           >
-            <span className="gradient-text">تواصل معنا الآن</span>
+            تواصل معنا
           </h2>
-          <p className="text-gray-400 mb-10 text-lg">
+          <p className="text-gray-600 mb-8 text-lg">
             فريقنا جاهز لمساعدتك في اختيار المنتجات المناسبة لاحتياجاتك
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="https://wa.me/967738222517" target="_blank" rel="noopener noreferrer">
               <Button 
-                size="lg" 
-                className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-12 py-6 text-lg rounded-full"
+                className="bg-green-500 hover:bg-green-600 text-white px-8 py-6 text-lg rounded-lg"
                 data-testid="cta-whatsapp-btn"
               >
                 <svg viewBox="0 0 24 24" className="w-6 h-6 ml-2 fill-current">
@@ -253,13 +200,11 @@ const HomePage = () => {
             </a>
             <a href="tel:738222517">
               <Button 
-                size="lg" 
-                variant="outline" 
-                className="border-purple-500/50 text-purple-400 hover:bg-purple-500/20 px-12 py-6 text-lg rounded-full"
+                variant="outline"
+                className="border-2 border-primary-custom text-primary-custom hover:bg-primary-custom hover:text-white px-8 py-6 text-lg rounded-lg"
                 data-testid="cta-call-btn"
               >
-                <Phone className="w-5 h-5 ml-2" />
-                <span dir="ltr" className="font-english">738222517</span>
+                اتصل بنا: <span dir="ltr" className="mr-2">738222517</span>
               </Button>
             </a>
           </div>

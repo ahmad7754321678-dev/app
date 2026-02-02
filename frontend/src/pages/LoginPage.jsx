@@ -37,41 +37,37 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] flex items-center justify-center p-4 relative overflow-hidden" data-testid="login-page">
-      {/* Background Effects */}
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full blur-[150px]"></div>
-      <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-cyan-600/20 rounded-full blur-[150px]"></div>
-      
-      <div className="w-full max-w-md relative z-10">
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4" data-testid="login-page">
+      <div className="w-full max-w-md">
         {/* Back Link */}
         <Link 
           to="/" 
-          className="flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8"
+          className="flex items-center gap-2 text-gray-500 hover:text-primary-custom transition-colors mb-6"
           data-testid="back-to-home"
         >
           <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           <span>العودة للمتجر</span>
         </Link>
 
-        <Card className="glass border-white/10">
+        <Card className="shadow-lg">
           <CardHeader className="text-center pb-2">
-            <div className="logo-f mx-auto mb-6 w-20 h-20 text-4xl font-english">
-              F
+            <div className="w-16 h-16 mx-auto border-2 border-primary-custom rounded-lg flex items-center justify-center mb-4">
+              <span className="text-2xl font-bold text-primary-custom" style={{ fontFamily: 'Tajawal' }}>ف</span>
             </div>
             <CardTitle 
-              className="text-3xl text-white"
+              className="text-2xl text-gray-900"
               style={{ fontFamily: 'Tajawal, sans-serif' }}
             >
               تسجيل الدخول
             </CardTitle>
-            <CardDescription className="text-gray-400">
+            <CardDescription className="text-gray-500">
               أدخل بيانات حسابك للوصول للوحة التحكم
             </CardDescription>
           </CardHeader>
           <CardContent className="pt-6">
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="username" className="text-gray-300">
+                <Label htmlFor="username" className="text-gray-700">
                   اسم المستخدم
                 </Label>
                 <Input
@@ -80,13 +76,13 @@ const LoginPage = () => {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="أدخل اسم المستخدم"
-                  className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-purple-500 rounded-xl h-12"
+                  className="border-gray-300 focus:border-primary-custom"
                   data-testid="login-username"
                 />
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-gray-300">
+                <Label htmlFor="password" className="text-gray-700">
                   كلمة المرور
                 </Label>
                 <div className="relative">
@@ -96,23 +92,23 @@ const LoginPage = () => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="أدخل كلمة المرور"
-                    className="bg-white/5 border-white/10 text-white placeholder:text-gray-600 focus:border-purple-500 pl-12 rounded-xl h-12"
+                    className="border-gray-300 focus:border-primary-custom pl-10"
                     data-testid="login-password"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
                     data-testid="toggle-password"
                   >
-                    {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
               <Button 
                 type="submit" 
-                className="w-full bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-700 hover:to-cyan-700 text-white h-12 rounded-xl text-lg"
+                className="w-full bg-primary-custom hover:bg-[#7a1526] text-white mt-6"
                 disabled={loading}
                 data-testid="login-submit"
               >
@@ -120,18 +116,16 @@ const LoginPage = () => {
               </Button>
             </form>
 
-            <div className="mt-8 pt-6 border-t border-white/10">
-              <p className="text-center text-sm text-gray-500 mb-3">
+            <div className="mt-6 pt-6 border-t">
+              <p className="text-center text-sm text-gray-500">
                 بيانات الدخول الافتراضية للمدير
               </p>
-              <div className="p-4 glass rounded-xl text-sm space-y-2">
-                <p className="text-gray-400 flex justify-between">
-                  <span>اسم المستخدم:</span>
-                  <span className="text-cyan-400 font-mono">admin</span>
+              <div className="mt-2 p-3 bg-gray-50 rounded-lg text-sm">
+                <p className="text-gray-600">
+                  اسم المستخدم: <span className="text-primary-custom font-mono">admin</span>
                 </p>
-                <p className="text-gray-400 flex justify-between">
-                  <span>كلمة المرور:</span>
-                  <span className="text-cyan-400 font-mono">admin123</span>
+                <p className="text-gray-600">
+                  كلمة المرور: <span className="text-primary-custom font-mono">admin123</span>
                 </p>
               </div>
             </div>
