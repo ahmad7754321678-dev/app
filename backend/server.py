@@ -94,6 +94,8 @@ class Product(BaseModel):
     name_ar: str
     description: str = ""
     price: float = 0.0
+    cost_price: float = 0.0  # سعر التكلفة
+    currency: str = "YER"  # YER = ريال يمني, SAR = ريال سعودي
     category_id: str
     image_url: str = ""
     stock: int = 0
@@ -106,6 +108,8 @@ class ProductCreate(BaseModel):
     name_ar: str
     description: str = ""
     price: float = 0.0
+    cost_price: float = 0.0
+    currency: str = "YER"
     category_id: str
     image_url: str = ""
     stock: int = 0
@@ -116,10 +120,31 @@ class ProductUpdate(BaseModel):
     name_ar: Optional[str] = None
     description: Optional[str] = None
     price: Optional[float] = None
+    cost_price: Optional[float] = None
+    currency: Optional[str] = None
     category_id: Optional[str] = None
     image_url: Optional[str] = None
     stock: Optional[int] = None
     is_active: Optional[bool] = None
+
+# ==================== EXPENSE MODEL ====================
+
+class Expense(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    title: str
+    amount: float
+    currency: str = "YER"
+    date: str = ""
+    notes: str = ""
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+class ExpenseCreate(BaseModel):
+    title: str
+    amount: float
+    currency: str = "YER"
+    date: str = ""
+    notes: str = ""
 
 # ==================== HELPER FUNCTIONS ====================
 
